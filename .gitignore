@@ -82,3 +82,7 @@ crashlytics-build.properties
 
 # Arquivos de IDE gerados pelo Unity 7
 *.gen.props
+
+# Pasta local de cada desenvolvedor (ferramentas de trabalho), fora do git
+/[Aa]ssets/_Local/
+/[Aa]ssets/_Local.meta

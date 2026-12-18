@@ -84,3 +84,6 @@ crashlytics-build.properties
 node_modules/
 /tools/msx-original/webmsx/
 /tools/msx-original/saida/
+
+# Arquivos de IDE gerados pelo Unity 7
+*.gen.props

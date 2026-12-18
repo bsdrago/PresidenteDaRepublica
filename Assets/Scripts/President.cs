@@ -82,8 +82,9 @@ public class President : MonoBehaviour
                     });
                     _consoleData = line;
                     consoleLines.Remove(line);
+                    StartCoroutine(WaitControl());
                 }
-                StartCoroutine(WaitControl());
+
             }
         }
     }
@@ -163,8 +164,10 @@ public class President : MonoBehaviour
 
         Print("Digite o seu nome, Presidente");
         InputText("name");
-        // if (_inputs.ContainsKey("name"))
-            // _state = GameState.GASTOS_DO_GOVERNO;
+        if (_inputs.ContainsKey("name"))
+        {
+            _state = GameState.GASTOS_DO_GOVERNO;
+        }
     }
 
 

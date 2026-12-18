@@ -1,11 +1,12 @@
+using System.Collections.Generic;
 using System.Text;
 
 namespace Msx
 {
     // Escreve letras da FonteMsx no QuadroMsx.
     //
-    // Nesta aula ainda não há "tela de texto" (cursor, quebra de linha, rolagem: Aula 05).
-    // Só o básico: desenhar uma letra numa posição, e um texto numa linha da grade de 40 colunas.
+    // Aqui fica só o básico: desenhar uma letra numa posição, e um texto numa linha da grade de
+    // 40 colunas. A tela de texto de verdade (cursor, quebra de linha, rolagem) é a TelaDeTexto.
     public static class EscritaMsx
     {
         // No modo texto de 40 colunas, a área das letras começa 8 pixels depois da borda esquerda
@@ -29,8 +30,20 @@ namespace Msx
         }
 
         // Escreve um texto a partir de (coluna, linha) da grade de 40 x 24.
-        // Letras que passarem da coluna 39 simplesmente não aparecem (a quebra é da Aula 05).
+        // Letras que passarem da coluna 39 simplesmente não aparecem.
         public static void Texto(QuadroMsx quadro, FonteMsx fonte, int coluna, int linha, string texto, byte frente, byte fundo)
+        {
+            foreach (int codigo in Codigos(texto))
+            {
+                if (coluna >= 0 && coluna < Colunas)
+                    Letra(quadro, fonte, MargemEsquerda + coluna * FonteMsx.Largura, linha * FonteMsx.Altura,
+                          codigo, frente, fundo);
+                coluna++;
+            }
+        }
+
+        // As letras de um texto, uma por vez, como números Unicode.
+        public static IEnumerable<int> Codigos(string texto)
         {
             // Um "é" pode chegar em duas partes: "e" + o acento combinante U+0301 (acontece com
             // texto copiado do Mac ou de algumas ferramentas de tradução). Normalizar na forma
@@ -41,11 +54,8 @@ namespace Msx
             {
                 // Letras fora do "plano básico" do Unicode (como emojis) ocupam dois char em C#
                 // (um "par substituto"). ConvertToUtf32 junta os dois num número só.
-                int codigo = char.IsSurrogatePair(texto, i) ? char.ConvertToUtf32(texto, i++) : texto[i];
-                if (coluna >= 0 && coluna < Colunas)
-                    Letra(quadro, fonte, MargemEsquerda + coluna * FonteMsx.Largura, linha * FonteMsx.Altura,
-                          codigo, frente, fundo);
-                coluna++;
+                if (char.IsSurrogatePair(texto, i)) { yield return char.ConvertToUtf32(texto, i); i++; }
+                else yield return texto[i];
             }
         }
     }

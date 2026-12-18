@@ -109,23 +109,4 @@ namespace Testes
         }
     }
 
-
-
-    [Serializable]
-    public class ConsoleLine
-    {
-        public enum Type
-        {
-            text,
-            input
-        }
-        public Type   type;
-        public string content;
-
-        public override string ToString()
-        {
-            return type + " " + content;
-        }
-    }
-
 }

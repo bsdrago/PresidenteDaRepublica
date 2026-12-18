@@ -67,6 +67,11 @@ export async function ligar({ porta = 8766, maquina = "MSX1", disco = DISCO, pro
   const rodar = programa ? `&BASIC_RUN=${programa}` : "";
   await pag.goto(`http://localhost:${porta}/?MACHINE=${maquina}&DISK=disco.dsk${rodar}`, { waitUntil: "load" });
 
+  // Navegadores só liberam som depois de uma interação do usuário. Até lá, o WebMSX mostra
+  // o aviso "Audio is muted. Click to unmute" por cima da tela (e ele sairia nas fotos).
+  // Um clique na tela do MSX libera o áudio e tira o aviso.
+  await pag.click("canvas");
+
   // 3. Contador de quadros: o WebMSX chama videoClockPulse() uma vez por quadro de vídeo
   //    (60 por segundo num MSX japonês/americano, 50 num europeu). Trocamos a função por
   //    outra que chama a original e soma 1: assim medimos o tempo em QUADROS do MSX.

@@ -1,7 +1,8 @@
 namespace Msx
 {
-    // Uma tela de MSX mostrando a fonte: as 95 letras ASCII e frases do próprio jogo,
-    // com as cores do BASIC (texto 15 sobre fundo 4).
+    // Uma tela de MSX mostrando a fonte: as letras ASCII, o Latin-1 e os extras do
+    // Windows-1252, frases em vários idiomas e letras que a fonte não tem (viram a substituta).
+    // Cores do BASIC: texto 15 sobre fundo 4.
     public static class MostruarioDaFonte
     {
         public static void Desenhar(QuadroMsx q, FonteMsx fonte)
@@ -14,24 +15,32 @@ namespace Msx
             void Linha(int linha, string texto) => EscritaMsx.Texto(q, fonte, 2, linha, texto, frente, fundo);
 
             Linha(0, "FONTE 6x8 - PRESIDENTE DA REPUBLICA");
+
+            // ASCII (Aula 03)
             Linha(2, " !\"#$%&'()*+,-./0123456789:;<=>?");
             Linha(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_");
             Linha(4, "`abcdefghijklmnopqrstuvwxyz{|}~");
 
-            // Frases do jogo (com os espaços do BASIC, como medido na Aula 01).
-            Linha(6, "DIGITE O SEU NOME, PRESIDENTE");
-            Linha(7, "? Mr. Prez");
-            Linha(9, "Populacao: 3000819");
-            Linha(10, "Desempregados:  300000    9 %");
-            Linha(11, "Sal.minimo: $ 100   Inflacao: 5 %");
-            Linha(12, "MUDANCA NO NIVEL DE VIDA 33 %");
-            Linha(13, "Informe os gastos do governo $M?");
+            // Latin-1 (U+00A0 a U+00FF) e os extras do Windows-1252 (Aula 04)
+            Linha(6, "\u00a0¡¢£¤¥¦§¨©ª«¬\u00ad®¯°±²³´µ¶·¸¹º»¼½¾¿");
+            Linha(7, "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞß");
+            Linha(8, "àáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ");
+            Linha(9, "€‚„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ");
 
-            // Letras que a fonte ainda não tem (acentos: Aula 04) aparecem como a substituta.
-            Linha(15, "Sem desenho ainda: \u00e7 \u00e3 \u00e9 \u00c1 \u20ac");
+            // Frases em vários idiomas (no máximo 37 letras: a largura do BASIC)
+            Linha(11, "Português: inflação, população, você");
+            Linha(12, "Español: ¡Señor Presidente! ¿Año?");
+            Linha(13, "Français: élu, déficit, côté, œuvre");
+            Linha(14, "Deutsch: Größe, Bevölkerung, Ärger");
+            Linha(15, "Italiano: libertà, perché, città");
+            Linha(16, "Svenska: Ålder, Höjd. Dansk: Ø, æ");
+            Linha(17, "MAIÚSCULAS: INFLAÇÃO, POPULAÇÃO");
 
-            // A régua das 37 colunas do BASIC (WIDTH 37): de 2 a 38.
-            Linha(17, "1234567890123456789012345678901234567");
+            // "e" + acento combinante: a EscritaMsx normaliza e desenha uma letra só
+            Linha(19, "Em duas partes: e\u0301 a\u0303 c\u0327 -> 3 letras");
+
+            // Sem desenho: cirílico, grego, japonês (kana e kanji) viram a substituta
+            Linha(21, "Sem desenho: Ж Ω ア 漢");
         }
     }
 }

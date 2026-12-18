@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Msx
 {
     // Escreve letras da FonteMsx no QuadroMsx.
@@ -30,6 +32,11 @@ namespace Msx
         // Letras que passarem da coluna 39 simplesmente não aparecem (a quebra é da Aula 05).
         public static void Texto(QuadroMsx quadro, FonteMsx fonte, int coluna, int linha, string texto, byte frente, byte fundo)
         {
+            // Um "é" pode chegar em duas partes: "e" + o acento combinante U+0301 (acontece com
+            // texto copiado do Mac ou de algumas ferramentas de tradução). Normalizar na forma
+            // C ("composta") junta as partes numa letra só, a que existe na fonte.
+            texto = texto.Normalize(NormalizationForm.FormC);
+
             for (int i = 0; i < texto.Length; i++)
             {
                 // Letras fora do "plano básico" do Unicode (como emojis) ocupam dois char em C#

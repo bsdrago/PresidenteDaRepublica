@@ -52,7 +52,7 @@ namespace Msx
                 // A cada 5 linhas, uma frase longa demais para a largura: quebra sozinha.
                 if (numeroDaLinha % 5 == 0)
                     tela.EscreverLinha("Linha" + NumeroDoBasic.Formatar(numeroDaLinha) +
-                                       "- esta frase passa de 37 colunas e quebra sozinha");
+                                       "- esta frase passa de 40 colunas e quebra sozinha");
                 else
                     tela.EscreverLinha("Linha" + NumeroDoBasic.Formatar(numeroDaLinha) +
                                        "- a tela sobe quando enche");

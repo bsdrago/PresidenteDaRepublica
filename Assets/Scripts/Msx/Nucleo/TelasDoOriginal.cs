@@ -3,7 +3,8 @@ namespace Msx
     // Três telas do jogo original escritas com a TelaDeTexto, seguindo a listagem BASIC linha
     // por linha (os números das linhas estão nos comentários). Os valores são os da partida
     // que medimos no emulador (Aula 01): presidente "Mr. Prez", renúncia por inflação no
-    // 3º trimestre. Servem para conferir a TelaDeTexto letra por letra contra o MSX.
+    // 3º trimestre. Servem para conferir a TelaDeTexto letra por letra contra o MSX
+    // (com 40 colunas, no Gradiente Expert: veja o Extra da Aula 05).
     //
     // N(x) faz o que o PRINT faz com um número: " 100 ", " .25 ", "-50192.8 ".
     public static class TelasDoOriginal

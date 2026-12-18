@@ -7,12 +7,14 @@ namespace Msx
     //   Posicionar(c, l)      LOCATE c, l
     //   Escrever("A")         PRINT "A";     (o cursor fica depois do texto)
     //   EscreverLinha("A")    PRINT "A"      (o cursor vai para o começo da linha de baixo)
-    //   Largura = 37          WIDTH 37
+    //   Largura = 40          WIDTH 40
     //
     // Como o MSX (medido na Aula 01 e na Aula 05):
     //   - a linha tem LARGURA colunas, com uma margem à esquerda de (41 - largura) / 2;
+    //   - a largura começa em 40, como nos MSX brasileiros (o Gradiente Expert liga com WIDTH 40;
+    //     o MSX1 internacional liga com 37). O jogo foi escrito para 40 colunas;
     //   - ao escrever a última coluna, o cursor já pula para a linha de baixo. Por isso um texto
-    //     de exatamente 37 letras seguido de PRINT deixa uma linha em branco;
+    //     que ocupa a linha inteira, seguido de PRINT, deixa uma linha em branco;
     //   - pular da última linha (23) faz a tela inteira subir uma linha (rolagem).
     //
     // A grade guarda só os NÚMEROS das letras (Unicode). Desenhar() é que transforma em pixels.
@@ -25,7 +27,7 @@ namespace Msx
         readonly int[] letras = new int[Colunas * Linhas];
         readonly bool[] mudou = new bool[Colunas * Linhas];   // quais células redesenhar
 
-        int largura = 37;
+        int largura = 40;
         byte frente = PaletaMsx.Branco, fundo = PaletaMsx.AzulEscuro;
 
         public TelaDeTexto() => Limpar();
@@ -37,7 +39,7 @@ namespace Msx
             set { largura = value < 1 ? 1 : value > Colunas ? Colunas : value; Limpar(); }
         }
 
-        // Quantas colunas ficam vazias à esquerda (medido: WIDTH 37 -> 2, WIDTH 40 -> 0).
+        // Quantas colunas ficam vazias à esquerda (medido: WIDTH 40 -> 0, WIDTH 37 -> 2).
         public int Margem => (Colunas + 1 - largura) / 2;
 
         // O cursor, contado como no LOCATE: coluna 0 = a primeira coluna depois da margem.

@@ -30,6 +30,12 @@ namespace Msx
 
         // RGB de cada cor no formato 0xRRGGBB (o mesmo das cores em HTML, sem o "#").
         // A cor 0 é transparente: este valor só é usado se alguém insistir em desenhá-la.
+        //
+        // "static" sem [AutoStaticsCleanup] de propósito: o projeto entra no Play sem recarregar
+        // o código, e campos static guardam o valor de um Play para o outro. Aqui isso não importa,
+        // porque esta tabela é constante (ninguém muda as cores durante o jogo). Um campo static
+        // que GUARDE ESTADO precisa do atributo (e a classe, de "partial"). O núcleo nem poderia
+        // usá-lo: ele não enxerga o Unity (noEngineReferences), e o atributo é do Unity.
         public static readonly uint[] Rgb =
         {
             0x000000, // 0  transparente

@@ -74,3 +74,8 @@ crashlytics-build.properties
 
 # JetBrains Rider
 .idea/
+
+# Unity 7 MSBuild/IDE generated files
+*.slnx
+/global.json
+/NuGet.config

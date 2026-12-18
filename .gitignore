@@ -79,3 +79,8 @@ crashlytics-build.properties
 *.slnx
 /global.json
 /NuGet.config
+
+# Ferramentas em Node: dependências, emulador baixado e saídas geradas
+node_modules/
+/tools/msx-original/webmsx/
+/tools/msx-original/saida/

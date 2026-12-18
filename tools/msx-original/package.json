@@ -1,0 +1,13 @@
+{
+  "name": "msx-original",
+  "private": true,
+  "description": "Roda o Presidente da República original (PresidentDisk.dsk) no WebMSX e mede a tela.",
+  "type": "module",
+  "scripts": {
+    "baixar-webmsx": "node baixar-webmsx.mjs",
+    "medir": "node medir-tela.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

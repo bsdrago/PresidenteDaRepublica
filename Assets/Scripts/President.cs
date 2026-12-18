@@ -16,7 +16,6 @@ public class President : MonoBehaviour
 
     public  List<ConsoleLine>          consoleLines = new List<ConsoleLine>();
     private Dictionary<string, string> _inputs      = new Dictionary<string, string>();
-    private bool                       _control     = false;
     private bool                       _canPrint    = true;
 
     private TMP_InputField _consoleInput;
@@ -46,52 +45,66 @@ public class President : MonoBehaviour
     private string AS; // Nome do presidente
     private int    BD;
 
+    // Esvazia a fila de linhas na tela. Para numa linha de input até o
+    // jogador responder (_canPrint volta a true no onEndEdit).
     private void RefreshTerminal()
     {
-        foreach (ConsoleLine line in consoleLines)
+        while (_canPrint && consoleLines.Count > 0)
         {
-            if (_canPrint)
+            ConsoleLine line = consoleLines[0];
+            consoleLines.RemoveAt(0);
+
+            if (line.type == ConsoleLine.Type.text)
             {
-                _control = false;
-                Debug.Log("CL: " + consoleLines.Count);
-                if (line.type == ConsoleLine.Type.text)
-                {
-                    _canPrint = false;
-                    TMP_Text consoleLine = Instantiate(textPrefab, consoleContainer.transform);
-                    consoleLine.SetText(line.content);
-                    consoleLines.Remove(line);
-                    _control  = true;
-                    _canPrint = true;
-                }
-
-                if (line.type == ConsoleLine.Type.input)
-                {
-                    _canPrint     = false;
-                    _consoleInput = Instantiate(inputPrefab, consoleContainer.transform);
-
-                    _consoleInput.onEndEdit.AddListener((string str) =>
-                    {
-                        Debug.Log("Input: " + str);
-                        Debug.Log("Variavel: " + _consoleData.content);
-                        _inputs.TryAdd(_consoleData.content, str);
-                        Debug.Log("Tamanho:" + _inputs.Count);
-                        _consoleInput.onEndEdit.RemoveAllListeners();
-                        _control  = true;
-                        _canPrint = true;
-
-                    });
-                    _consoleData = line;
-                    consoleLines.Remove(line);
-                    StartCoroutine(WaitControl());
-                }
-
+                TMP_Text consoleLine = Instantiate(textPrefab, consoleContainer.transform);
+                consoleLine.SetText(line.content);
+            }
+            else if (line.type == ConsoleLine.Type.input)
+            {
+                _canPrint     = false;
+                _consoleData  = line;
+                _consoleInput = Instantiate(inputPrefab, consoleContainer.transform);
+                _consoleInput.onEndEdit.AddListener(OnInputEnd);
+                _consoleInput.ActivateInputField();
             }
         }
     }
 
-    private IEnumerator WaitControl()
+    private void OnInputEnd(string str)
     {
-        yield return new WaitWhile(() => _control != true);
+        // onEndEdit também dispara ao perder o foco: ignora resposta vazia
+        if (string.IsNullOrWhiteSpace(str))
+        {
+            _consoleInput.ActivateInputField();
+            return;
+        }
+
+        _consoleInput.onEndEdit.RemoveListener(OnInputEnd);
+        _consoleInput.interactable = false;
+        _inputs[_consoleData.content] = str;
+        _canPrint = true;
+
+        OnInputReceived(_consoleData.content, str);
+    }
+
+    // Avança a máquina de estados conforme a variável respondida
+    private void OnInputReceived(string variable, string value)
+    {
+        switch (variable)
+        {
+            case "name":
+                AS = value;
+                ChangeState(GameState.GASTOS_DO_GOVERNO);
+                break;
+            case "GE":
+                if (!int.TryParse(value, out GE))
+                {
+                    InputText("GE"); // valor inválido: pergunta de novo
+                    return;
+                }
+                ChangeState(GameState.GASTOS_COM_SALARIOS);
+                break;
+        }
     }
 
     private void Print(string text)
@@ -115,9 +128,20 @@ public class President : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        ChangeState(_state);
+    }
+
     private void Update()
     {
-        Cls();
+        RefreshTerminal();
+    }
+
+    // Executa a ação de um estado uma única vez, ao entrar nele
+    private void ChangeState(GameState state)
+    {
+        _state = state;
 
         switch (_state)
         {
@@ -125,6 +149,7 @@ public class President : MonoBehaviour
                 Inicializacao();
                 break;
             case GameState.GASTOS_DO_GOVERNO:
+                Impressao(_state);
                 break;
             case GameState.GASTOS_COM_SALARIOS:
                 break;
@@ -137,7 +162,6 @@ public class President : MonoBehaviour
             case GameState.ENDGAME:
                 break;
         }
-        RefreshTerminal();
     }
 
     private void Inicializacao()
@@ -164,10 +188,6 @@ public class President : MonoBehaviour
 
         Print("Digite o seu nome, Presidente");
         InputText("name");
-        if (_inputs.ContainsKey("name"))
-        {
-            _state = GameState.GASTOS_DO_GOVERNO;
-        }
     }
 
 
@@ -193,7 +213,7 @@ public class President : MonoBehaviour
     {
         Cls();
         Print("Presidente:" + AS);
-        Print("No poder ha' " + (Y + Z / 4) + " anos.");
+        Print("No poder ha' " + (Y + Z / 4f) + " anos.");
         Print("=====================================");
         Print("--------- SITUACAO DO PAIS ----------");
         Print("=====================================");
